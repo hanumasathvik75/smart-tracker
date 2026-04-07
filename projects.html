@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartSpend – Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ========== LOGIN PAGE ========== -->
+  <div id="loginPage" class="page active">
+    <div class="login-container">
+      <div class="login-left">
+        <div class="brand-block">
+          <div class="logo-icon">💰</div>
+          <h1 class="brand-name">SmartSpend</h1>
+          <p class="brand-tagline">Track smarter. Save better.</p>
+        </div>
+        <ul class="feature-list">
+          <li>📊 Visual spending summaries</li>
+          <li>🏷️ Category-wise tracking</li>
+          <li>🔔 Budget alerts</li>
+          <li>📅 Monthly history</li>
+        </ul>
+      </div>
+
+      <div class="login-card">
+        <h2 class="login-title">Welcome Back</h2>
+        <p class="login-sub">Sign in to manage your expenses</p>
+
+        <div id="loginError" class="error-msg hidden">❌ Invalid username or password</div>
+
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" placeholder="Enter your username" />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="password" placeholder="Enter your password" />
+            <span class="toggle-pw" id="togglePw">👁️</span>
+          </div>
+        </div>
+
+        <button class="btn-primary full-width" id="loginBtn">Login</button>
+
+        <p class="hint-text">Demo: <strong>admin</strong> / <strong>1234</strong></p>
+
+        <div class="divider">or</div>
+
+        <button class="btn-secondary full-width" id="guestBtn">Continue as Guest</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== DASHBOARD PAGE ========== -->
+  <div id="dashboardPage" class="page">
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-brand">💰 SmartSpend</div>
+      <div class="nav-right">
+        <span id="navUser" class="nav-user"></span>
+        <button class="btn-logout" id="logoutBtn">Logout</button>
+      </div>
+    </nav>
+
+    <div class="dashboard">
+
+      <!-- SUMMARY CARDS -->
+      <section class="summary-section">
+        <div class="card summary-card green">
+          <div class="card-icon">💵</div>
+          <div class="card-info">
+            <p class="card-label">Total Budget</p>
+            <h3 class="card-value" id="totalBudget">₹0</h3>
+          </div>
+        </div>
+        <div class="card summary-card red">
+          <div class="card-icon">📤</div>
+          <div class="card-info">
+            <p class="card-label">Total Spent</p>
+            <h3 class="card-value" id="totalSpent">₹0</h3>
+          </div>
+        </div>
+        <div class="card summary-card blue">
+          <div class="card-icon">🏦</div>
+          <div class="card-info">
+            <p class="card-label">Remaining</p>
+            <h3 class="card-value" id="totalRemaining">₹0</h3>
+          </div>
+        </div>
+        <div class="card summary-card orange">
+          <div class="card-icon">📝</div>
+          <div class="card-info">
+            <p class="card-label">Transactions</p>
+            <h3 class="card-value" id="totalCount">0</h3>
+          </div>
+        </div>
+      </section>
+
+      <!-- BUDGET PROGRESS -->
+      <section class="budget-section card">
+        <div class="section-header">
+          <h2>Monthly Budget</h2>
+          <div class="budget-input-row">
+            <input type="number" id="budgetInput" placeholder="Set budget (₹)" />
+            <button class="btn-primary small" id="setBudgetBtn">Set</button>
+          </div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="budgetBar"></div>
+        </div>
+        <p id="budgetStatus" class="budget-status">No budget set.</p>
+      </section>
+
+      <!-- ADD EXPENSE + LIST -->
+      <div class="main-grid">
+
+        <!-- ADD EXPENSE FORM -->
+        <section class="card add-form-card">
+          <h2 class="section-title">➕ Add Expense</h2>
+
+          <div class="form-group">
+            <label>Title</label>
+            <input type="text" id="expTitle" placeholder="e.g. Lunch, Bus fare" />
+          </div>
+          <div class="form-group">
+            <label>Amount (₹)</label>
+            <input type="number" id="expAmount" placeholder="0.00" />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="expCategory">
+              <option value="">-- Select Category --</option>
+              <option value="Food">🍔 Food</option>
+              <option value="Transport">🚌 Transport</option>
+              <option value="Shopping">🛍️ Shopping</option>
+              <option value="Education">📚 Education</option>
+              <option value="Health">💊 Health</option>
+              <option value="Entertainment">🎮 Entertainment</option>
+              <option value="Bills">💡 Bills</option>
+              <option value="Other">📦 Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="expDate" />
+          </div>
+          <div class="form-group">
+            <label>Note (optional)</label>
+            <input type="text" id="expNote" placeholder="Any extra detail..." />
+          </div>
+          <div id="formError" class="error-msg hidden">⚠️ Please fill all required fields.</div>
+          <button class="btn-primary full-width" id="addExpBtn">Add Expense</button>
+        </section>
+
+        <!-- EXPENSE LIST -->
+        <section class="card expense-list-card">
+          <div class="list-header">
+            <h2 class="section-title">📋 Expense History</h2>
+            <div class="filter-row">
+              <select id="filterCategory">
+                <option value="All">All Categories</option>
+                <option value="Food">🍔 Food</option>
+                <option value="Transport">🚌 Transport</option>
+                <option value="Shopping">🛍️ Shopping</option>
+                <option value="Education">📚 Education</option>
+                <option value="Health">💊 Health</option>
+                <option value="Entertainment">🎮 Entertainment</option>
+                <option value="Bills">💡 Bills</option>
+                <option value="Other">📦 Other</option>
+              </select>
+              <select id="filterSort">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="highest">Highest Amount</option>
+                <option value="lowest">Lowest Amount</option>
+              </select>
+              <button class="btn-danger small" id="clearAllBtn">Clear All</button>
+            </div>
+          </div>
+
+          <div id="expenseList" class="expense-list">
+            <p class="empty-msg">No expenses yet. Add one! 👆</p>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- CATEGORY BREAKDOWN -->
+      <section class="card chart-card">
+        <h2 class="section-title">📊 Category Breakdown</h2>
+        <div id="categoryBreakdown" class="category-breakdown">
+          <p class="empty-msg">No data to show yet.</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- EDIT MODAL -->
+  <div id="editModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h2>✏️ Edit Expense</h2>
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" id="editTitle" />
+      </div>
+      <div class="form-group">
+        <label>Amount (₹)</label>
+        <input type="number" id="editAmount" />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="editCategory">
+          <option value="Food">🍔 Food</option>
+          <option value="Transport">🚌 Transport</option>
+          <option value="Shopping">🛍️ Shopping</option>
+          <option value="Education">📚 Education</option>
+          <option value="Health">💊 Health</option>
+          <option value="Entertainment">🎮 Entertainment</option>
+          <option value="Bills">💡 Bills</option>
+          <option value="Other">📦 Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="date" id="editDate" />
+      </div>
+      <div class="form-group">
+        <label>Note</label>
+        <input type="text" id="editNote" />
+      </div>
+      <div class="modal-btns">
+        <button class="btn-primary" id="saveEditBtn">Save Changes</button>
+        <button class="btn-secondary" id="cancelEditBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

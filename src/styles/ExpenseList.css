@@ -1,0 +1,234 @@
+.expense-list-container {
+    margin-top: 25px;
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.list-header h3 {
+    color: #333;
+    font-size: 16px;
+    margin: 0;
+}
+
+.sort-select {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 12px;
+    color: #666;
+    cursor: pointer;
+    background: white;
+}
+
+.sort-select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+}
+
+.empty-state p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.expense-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.expense-items::-webkit-scrollbar {
+    width: 6px;
+}
+
+.expense-items::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.expense-items::-webkit-scrollbar-thumb {
+    background: #ddd;
+    border-radius: 10px;
+}
+
+.expense-items::-webkit-scrollbar-thumb:hover {
+    background: #bbb;
+}
+
+.expense-item {
+    padding: 15px;
+    background: #f8f9ff;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+.expense-item:hover {
+    background: #f0f2ff;
+    transform: translateX(5px);
+}
+
+.expense-info {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.expense-description {
+    margin: 0;
+    color: #333;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.expense-date {
+    color: #999;
+    font-size: 12px;
+    margin-top: 4px;
+    display: block;
+}
+
+.expense-category {
+    background: #667eea;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin: 0 15px;
+    white-space: nowrap;
+}
+
+.expense-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.expense-amount {
+    font-weight: 700;
+    color: #667eea;
+    font-size: 15px;
+    min-width: 80px;
+    text-align: right;
+}
+
+.edit-btn,
+.delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    transition: transform 0.2s;
+    padding: 5px;
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+    transform: scale(1.2);
+}
+
+.edit-mode {
+    width: 100%;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.edit-input {
+    flex: 1;
+    padding: 8px;
+    border: 2px solid #667eea;
+    border-radius: 5px;
+    font-size: 12px;
+    color: #333;
+}
+
+.edit-input:first-child {
+    flex: 2;
+}
+
+.edit-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.save-btn,
+.cancel-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.save-btn {
+    background: #667eea;
+    color: white;
+}
+
+.save-btn:hover {
+    background: #5568d3;
+}
+
+.cancel-btn {
+    background: #ddd;
+    color: #666;
+}
+
+.cancel-btn:hover {
+    background: #ccc;
+}
+
+@media (max-width: 800px) {
+    .expense-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .expense-info {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .expense-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .edit-mode {
+        flex-direction: column;
+    }
+
+    .edit-input {
+        width: 100%;
+    }
+
+    .edit-buttons {
+        width: 100%;
+    }
+
+    .edit-buttons button {
+        flex: 1;
+    }
+}

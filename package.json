@@ -1,0 +1,13 @@
+{
+  "name": "smart-expense-tracker",
+  "version": "1.0.0",
+  "description": "Smart Expense Tracker - All CSS, HTML, and JavaScript in single files",
+  "main": "public/index.html",
+  "scripts": {
+    "start": "npx http-server public -p 3000 -o",
+    "serve": "npx http-server public -p 3000"
+  },
+  "keywords": ["expense", "tracker", "budget", "finance"],
+  "author": "College Project",
+  "license": "MIT"
+}

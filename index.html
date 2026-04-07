@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartSpend - Student Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <header class="header">
+      <div class="logo">💸 SmartSpend</div>
+      <p class="tagline">Track it. Save it. Slay it.</p>
+    </header>
+
+    <div class="summary-cards">
+      <div class="card income-card">
+        <span class="card-icon">💰</span>
+        <div>
+          <p class="card-label">Total Income</p>
+          <h2 class="card-value" id="totalIncome">₹0</h2>
+        </div>
+      </div>
+      <div class="card expense-card">
+        <span class="card-icon">🛒</span>
+        <div>
+          <p class="card-label">Total Expenses</p>
+          <h2 class="card-value" id="totalExpense">₹0</h2>
+        </div>
+      </div>
+      <div class="card balance-card">
+        <span class="card-icon">🏦</span>
+        <div>
+          <p class="card-label">Balance</p>
+          <h2 class="card-value" id="balance">₹0</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-grid">
+
+      <div class="form-section section-box">
+        <h3 class="section-title">➕ Add Transaction</h3>
+        <div class="form-group">
+          <label>Description</label>
+          <input type="text" id="desc" placeholder="e.g. Lunch, Books..." />
+        </div>
+        <div class="form-group">
+          <label>Amount (₹)</label>
+          <input type="number" id="amount" placeholder="Enter amount" />
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="category">
+            <option value="Food">🍔 Food</option>
+            <option value="Transport">🚌 Transport</option>
+            <option value="Education">📚 Education</option>
+            <option value="Entertainment">🎮 Entertainment</option>
+            <option value="Shopping">🛍️ Shopping</option>
+            <option value="Health">💊 Health</option>
+            <option value="Other">📦 Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Type</label>
+          <div class="type-toggle">
+            <button id="btnExpense" class="toggle-btn active" onclick="setType('expense')">Expense</button>
+            <button id="btnIncome" class="toggle-btn" onclick="setType('income')">Income</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="date" />
+        </div>
+        <button class="add-btn" onclick="addTransaction()">Add Transaction</button>
+        <div id="smartTip" class="smart-tip hidden"></div>
+      </div>
+
+      <div class="chart-section section-box">
+        <h3 class="section-title">📊 Spending by Category</h3>
+        <canvas id="pieChart"></canvas>
+        <h3 class="section-title" style="margin-top:24px;">📈 Monthly Overview</h3>
+        <canvas id="barChart"></canvas>
+      </div>
+
+    </div>
+
+    <div class="section-box transactions-section">
+      <div class="txn-header">
+        <h3 class="section-title">📋 Transactions</h3>
+        <div class="filter-row">
+          <select id="filterCat" onchange="renderList()">
+            <option value="All">All Categories</option>
+            <option value="Food">Food</option>
+            <option value="Transport">Transport</option>
+            <option value="Education">Education</option>
+            <option value="Entertainment">Entertainment</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Health">Health</option>
+            <option value="Other">Other</option>
+          </select>
+          <select id="filterType" onchange="renderList()">
+            <option value="All">All Types</option>
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+          <button class="clear-btn" onclick="clearAll()">🗑️ Clear All</button>
+        </div>
+      </div>
+      <div id="txnList" class="txn-list"></div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
